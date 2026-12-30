@@ -121,6 +121,12 @@ nav a:hover {
   margin: -16px 0 24px;
 }
 
+/* いちばん上のセクション（ABOUT）は線なしで、上を広めに */
+.first {
+  border-top: none;
+  padding-top: 72px;
+}
+
 /* ABOUT */
 .about {
   display: flex;
@@ -141,7 +147,7 @@ nav a:hover {
 }
 
 .name {
-  margin-bottom: 8px !important;
+  margin: 0 0 8px;
   color: var(--ink);
   font-family: var(--serif);
   font-size: 22px;
@@ -294,6 +300,11 @@ nav a:hover {
 
   .section h2 {
     margin: 6px 0 0;
+  }
+
+  .first {
+    padding-top: 140px;
+    padding-bottom: 120px;
   }
 
   .section > :not(h2) {
