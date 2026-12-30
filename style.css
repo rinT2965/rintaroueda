@@ -1,9 +1,24 @@
-/* 白と黒だけ。名前と作品だけで語る */
+/* スイス・スタイル：白に近い地、黒い文字、線はなし。英字は Inter Tight */
+@font-face {
+  font-family: "Inter Tight";
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/inter-tight-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter Tight";
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/inter-tight-latin-500-normal.woff2") format("woff2");
+}
+
 :root {
+  --bg: #fafafa;
   --ink: #111111;
   --mute: #8a8a8a;
-  --line: #e6e6e6;
-  --sans: -apple-system, "Helvetica Neue", Helvetica, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  --accent: #2973a5; /* ほんたびの海の青。リンクを押したときだけ */
+  --sans: "Inter Tight", "Helvetica Neue", Helvetica, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
 }
 
 * {
@@ -12,11 +27,12 @@
 
 body {
   margin: 0;
-  background: #ffffff;
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -33,100 +49,107 @@ ul {
 
 main,
 footer {
-  max-width: 1120px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
-/* 名前 */
+/* 名前：さりげなく */
 .name {
-  padding: 88px 0 72px;
+  padding: 48px 0 88px;
 }
 
 h1 {
   margin: 0;
-  font-size: clamp(36px, 9vw, 64px);
+  font-size: 28px;
   font-weight: 500;
-  line-height: 1.1;
+  line-height: 1.2;
   letter-spacing: -0.01em;
 }
 
-.ja {
-  margin: 12px 0 0;
-  font-size: 14px;
-}
-
-.bio {
-  margin: 4px 0 0;
-  color: var(--mute);
-}
-
-/* 見出し */
+/* 見出し：名前と同じくらいの大きさで、線はつけない */
 section {
-  padding-bottom: 72px;
+  padding-bottom: 88px;
 }
 
 h2 {
-  margin: 0 0 20px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--ink);
-  font-size: 14px;
+  margin: 0 0 32px;
+  font-size: 22px;
   font-weight: 500;
+  letter-spacing: -0.005em;
 }
 
-/* 作品：画像に、題名と年 */
+/* 作品：画像の下に、題名、その下に年 */
 .projects {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 32px 24px;
+  gap: 40px 32px;
 }
 
 .projects a {
-  display: grid;
-  grid-template-columns: 1fr auto;
+  display: flex;
+  flex-direction: column;
 }
 
 .projects img {
-  grid-column: 1 / -1;
   display: block;
   width: 100%;
+  aspect-ratio: 3 / 2;
   height: auto;
-  margin-bottom: 10px;
+  object-fit: cover;
+  margin-bottom: 14px;
   transition: opacity 0.2s ease;
 }
 
 .projects a:hover img {
-  opacity: 0.85;
+  opacity: 0.88;
+}
+
+.projects .title {
+  font-size: 15px;
+  font-weight: 500;
 }
 
 .year {
   color: var(--mute);
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
-/* 文章：題名と年の行 */
+.projects .year {
+  margin-top: 6px;
+}
+
+/* 文章：題名と年の行。線のかわりに、行と行の間をあける */
+.rows li + li {
+  margin-top: 4px;
+}
+
 .rows a {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   gap: 24px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+
+.rows .title {
+  font-weight: 500;
 }
 
 .rows a:hover .title,
 .projects a:hover .title {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  color: var(--accent);
 }
 
 /* いちばん下 */
 footer {
   display: flex;
   justify-content: space-between;
-  padding-top: 24px;
+  padding-top: 8px;
   padding-bottom: 48px;
   color: var(--mute);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 footer a:hover {
@@ -137,16 +160,25 @@ footer a:hover {
 @media (min-width: 760px) {
   main,
   footer {
-    padding: 0 48px;
+    padding: 0 56px;
   }
 
   footer {
-    padding-top: 24px;
-    padding-bottom: 56px;
+    padding-top: 8px;
+    padding-bottom: 64px;
   }
 
   .name {
-    padding: 160px 0 120px;
+    padding: 72px 0 160px;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+
+  h2 {
+    font-size: 26px;
+    margin-bottom: 40px;
   }
 
   .projects {
