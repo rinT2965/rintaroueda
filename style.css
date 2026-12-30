@@ -163,12 +163,6 @@ footer > span {
   white-space: nowrap;
 }
 
-footer .links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 24px;
-}
-
 /* 画面が広いとき */
 @media (min-width: 760px) {
   main,
