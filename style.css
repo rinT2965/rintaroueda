@@ -146,6 +146,9 @@ h2 {
 footer {
   display: flex;
   justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
   padding-top: 8px;
   padding-bottom: 48px;
   color: var(--mute);
@@ -154,6 +157,10 @@ footer {
 
 footer a:hover {
   color: var(--ink);
+}
+
+footer > span {
+  white-space: nowrap;
 }
 
 /* 画面が広いとき */
